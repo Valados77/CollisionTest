@@ -6,12 +6,12 @@
 #include "glm/geometric.hpp"
 #include "glm/vec2.hpp"
 
-float Phisics::Dist(float x1, float y1, float x2, float y2)
+float Physics::Dist(float x1, float y1, float x2, float y2)
 {
     return std::sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
 }
 
-void Phisics::CollisionResponse(Ball& ball1, Ball& ball2)
+void Physics::CollisionResponse(Ball& ball1, Ball& ball2)
 {
     if (CollisionCheck(ball1, ball2))
     {
@@ -36,7 +36,7 @@ void Phisics::CollisionResponse(Ball& ball1, Ball& ball2)
      }
 }
 
-bool Phisics::CollisionCheck(Ball& ball1, Ball& ball2)
+bool Physics::CollisionCheck(Ball& ball1, Ball& ball2)
 {
     return Dist(ball1.getState().cpx_,
         ball1.getState().cpy_,

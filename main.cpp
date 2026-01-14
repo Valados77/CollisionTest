@@ -30,10 +30,10 @@ int main()
         window.display();
     }*/
 
-    Game game;
+    Game game(1000, 1000);
     Renderer renderer;
     Timer timer;
-    Window window(game, renderer, timer, 800, 800, "Test");
+    Window window(game, renderer, timer, 1000, 1000, "Test");
 
     window.Run();
 

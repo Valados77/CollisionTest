@@ -1,7 +1,6 @@
 #ifndef COLLISIONTEST_GAME_H
 #define COLLISIONTEST_GAME_H
 #include <memory>
-#include <set>
 
 #include "Ball.h"
 #include "Timer.h"
@@ -12,16 +11,16 @@ inline float MS_PER_UPDATE = 1.f/60.f;
 class Game
 {
 private:
-    std::shared_ptr<std::set<std::shared_ptr<Ball>>> pBalls_;
+    std::vector<std::unique_ptr<Ball>> pBalls_;
     Timer timer_;
-    Phisics phisics_;
+    Physics physics_;
+    float width_;    float height_;
 public:
-    Game();
+    Game(float width, float height);
 
-    //void Start();
+    void Start();
 
-    void CreateObject(std::shared_ptr<Ball> pBall);
-    void RemoveObject(const std::shared_ptr<Ball>& pBall);
+    void CreateObject(std::unique_ptr<Ball> pBall);
 
     //void ProcessInput();
     void Update(float t);
@@ -29,7 +28,7 @@ public:
 
     void CheckCollisions();
 
-    std::shared_ptr<std::set<std::shared_ptr<Ball>>> GetBalls()
+    const std::vector<std::unique_ptr<Ball>>& getBalls()
     {
         return pBalls_;
     }

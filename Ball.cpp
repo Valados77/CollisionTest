@@ -1,12 +1,12 @@
 #include "Ball.h"
 
 Ball::Ball(float px, float py, float r) :
-state_(px, px, r),
-vx_(100.f), vy_(0.f),
-ax_(0.f),   ay_(100.f),
+state_(px, py, r),
+vx_(100.f), vy_(50.f),
+ax_(0.f),   ay_(0.f),
 m_(r) {}
 
-void Ball::Update(float t)
+void Ball::Update(float t, float width, float height)
 {
     vx_ = vx_ + ax_ * t;
     vy_ = vy_ + ay_ * t;
@@ -17,9 +17,9 @@ void Ball::Update(float t)
     state_.cpx_ = state_.cpx_ + vx_ * t;
     state_.cpy_ = state_.cpy_ + vy_ * t;
 
-    if (state_.cpx_ + state_.radius_ > 800.f)
+    if (state_.cpx_ + state_.radius_ > width)
     {
-        state_.cpx_ = 800.f - state_.radius_;
+        state_.cpx_ = width - state_.radius_;
         vx_ = -vx_;
     }
     else if (state_.cpx_ - state_.radius_ < 0.f)
@@ -27,9 +27,9 @@ void Ball::Update(float t)
         state_.cpx_ = state_.radius_;
         vx_ = -vx_;
     }
-    if (state_.cpy_ + state_.radius_ > 800.f)
+    if (state_.cpy_ + state_.radius_ > height)
     {
-        state_.cpy_ = 800.f - state_.radius_;
+        state_.cpy_ = height - state_.radius_;
         vy_ = -vy_;
     }
     else if (state_.cpy_ - state_.radius_ < 0.f)

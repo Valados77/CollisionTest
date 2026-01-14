@@ -51,7 +51,7 @@ void Window::Update()
 
 void Window::Render()
 {
-    renderer_.Render(window_, game_.GetBalls(), timer_.GetAlpha(MS_PER_UPDATE));
+    renderer_.Render(window_, game_.getBalls(), timer_.GetAlpha(MS_PER_UPDATE));
 }
 
 

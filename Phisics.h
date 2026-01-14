@@ -3,7 +3,7 @@
 #include "Ball.h"
 
 
-class Phisics
+class Physics
 {
 private:
     static float Dist(float x1, float y1, float x2, float y2);

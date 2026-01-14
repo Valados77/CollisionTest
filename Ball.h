@@ -21,7 +21,7 @@ private:
     float m_;
 public:
     Ball(float px, float py, float r);
-    void Update(float t);
+    void Update(float t, float width, float height);
     //void Render(float alpha);
     BallState getState()
     {

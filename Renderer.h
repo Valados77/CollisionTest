@@ -12,7 +12,7 @@ class Renderer
 
 public:
 
-    void Render(sf::RenderWindow& target, std::shared_ptr<std::set<std::shared_ptr<Ball>>> balls, float alpha);
+    void Render(sf::RenderWindow& target, const std::vector<std::unique_ptr<Ball>>& balls, float alpha);
 };
 
 

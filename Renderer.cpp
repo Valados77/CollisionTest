@@ -1,10 +1,10 @@
 #include "Renderer.h"
 
-void Renderer::Render(sf::RenderWindow& target, std::shared_ptr<std::set<std::shared_ptr<Ball>>> balls, float alpha)
+void Renderer::Render(sf::RenderWindow& target, const std::vector<std::unique_ptr<Ball>>& balls, float alpha)
 {
     target.clear();
 
-    for (auto& ball : *balls)
+    for (auto& ball : balls)
     {
         BallState state = ball->getState();
 
