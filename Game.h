@@ -27,6 +27,8 @@ public:
     //void Render(float alpha);
 
     void CheckCollisions();
+    void AllWithAll();
+    void SweepAndPrune();
 
     const std::vector<std::unique_ptr<Ball>>& getBalls()
     {

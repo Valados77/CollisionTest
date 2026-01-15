@@ -36,7 +36,9 @@ add_executable(CollisionTest main.cpp
         Phisics.h
         Renderer.cpp
         Renderer.h
-        FPSCounter.h)
+        FPSCounter.h
+        KDTree.cpp
+        KDTree.h)
 
 # 4. В SFML 3 названия таргетов стали выглядеть так:
 target_link_libraries(CollisionTest PRIVATE SFML::Graphics SFML::Audio SFML::Window SFML::System glm::glm-header-only)
